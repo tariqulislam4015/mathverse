@@ -6,6 +6,13 @@
 <p align="center"><b>গণিত শুধু অঙ্ক নয় — এটা পৃথিবী চালানোর ভাষা।</b><br/>
 ইন্টারঅ্যাক্টিভ, রঙিন, ধাপে ধাপে — দেখুন গণিত কোথায়, কীভাবে কাজ করে।</p>
 
+<p align="center">
+  <a href="https://tariqulislam4015.github.io/mathverse/" target="_blank">
+    <img src="https://img.shields.io/badge/%F0%9F%9F%A2%20LIVE%20DEMO-%E0%A6%8F%E0%A6%96%E0%A6%A8%E0%A6%87%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A7%81%E0%A6%A8-ec4899?style=for-the-badge&labelColor=8b5cf6" alt="LIVE DEMO" height="42" />
+  </a>
+</p>
+<p align="center">👉 <a href="https://tariqulislam4015.github.io/mathverse/"><b>tariqulislam4015.github.io/mathverse</b></a></p>
+
 ---
 
 ## ✨ এতে যা আছে
