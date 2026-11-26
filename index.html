@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MathVerse · গণিতবিশ্ব — গণিত কোথায়, কীভাবে কাজ করে দেখুন</title>
+  <meta name="description" content="ইন্টারঅ্যাক্টিভ ভিজ্যুয়াল ল্যাবে দেখুন ফুরিয়ার সিরিজ, পদার্থবিজ্ঞান, ব্যাংকিং, অপারেটিং সিস্টেম, মেশিন ও AI-তে গণিত কীভাবে কাজ করে। তৈরি করেছেন তারিকুল ইসলাম (সুমন)।" />
+  <meta name="theme-color" content="#070a1a" />
+  <meta property="og:title" content="MathVerse · গণিতবিশ্ব" />
+  <meta property="og:description" content="গণিতের আসল মজা — চোখে দেখে, হাতে চালিয়ে শিখুন।" />
+  <meta property="og:image" content="assets/logo.svg" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- ========== NAV ========== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="MathVerse হোম">
+      <img src="assets/logo.svg" alt="" class="brand-logo" width="44" height="44" />
+      <span class="brand-text">
+        <strong>Math<span>Verse</span></strong>
+        <small>গণিতবিশ্ব</small>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#labs">ল্যাবসমূহ</a>
+      <a href="#how">কীভাবে শিখবেন</a>
+      <a href="#creator">নির্মাতা</a>
+    </nav>
+    <a class="btn btn-glow nav-cta" href="#labs">শুরু করুন 🚀</a>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="top">
+    <div class="hero-left reveal">
+      <span class="pill">✨ সম্পূর্ণ ফ্রি · ইন্টারঅ্যাক্টিভ · বাংলায়</span>
+      <h1>
+        গণিত শুধু অঙ্ক নয় —<br />
+        <span class="grad-text">এটা পৃথিবী চালানোর ভাষা</span>
+      </h1>
+      <p class="lead">
+        মোবাইলের গান, ব্যাংকের লেনদেন, Google Maps, গাড়ির ইঞ্জিন, AI —
+        সবকিছুর ভেতরে লুকিয়ে আছে গণিত। এখানে আপনি <b>নিজের হাতে চালিয়ে</b>,
+        <b>রঙিন অ্যানিমেশনে</b> ধাপে ধাপে দেখবেন কোন সূত্র কোথায় কীভাবে কাজ করে।
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-glow" href="#labs">ল্যাব ঘুরে দেখুন →</a>
+        <a class="btn btn-ghost" href="#/fourier">🌀 ফুরিয়ার ম্যাজিক দেখুন</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="15">০</b><span>ইন্টারঅ্যাক্টিভ ল্যাব</span></div>
+        <div><b data-count="6">০</b><span>বাস্তব ক্ষেত্র</span></div>
+        <div><b data-count="80">০</b><span>+ বাস্তব ব্যবহার</span></div>
+      </div>
+      <div class="fact-box" id="factBox">
+        <span class="fact-label">💡 জানেন কি?</span>
+        <p id="factText"></p>
+      </div>
+    </div>
+
+    <!-- Creator card -->
+    <aside class="profile reveal" id="creator" aria-label="নির্মাতার পরিচয়">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar-orbit" aria-hidden="true">
+          <span>π</span><span>∑</span><span>∞</span><span>∫</span>
+        </div>
+        <img src="assets/profile.jpg" alt="তারিকুল ইসলাম (সুমন)" class="avatar" width="320" height="320" />
+      </div>
+      <h2 class="p-name">তারিকুল ইসলাম (সুমন)</h2>
+      <div class="p-degree"><span class="line"></span><span>MSc Mathematics</span><span class="line"></span></div>
+      <ul class="p-links">
+        <li style="--i:0">
+          <a href="https://www.youtube.com/@tis.academy24" target="_blank" rel="noopener noreferrer" class="lk yt">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.2 3.6z"/></svg></span>
+            <span class="lk-text"><b>TIS Academy</b><small>youtube.com/@tis.academy24</small></span>
+          </a>
+        </li>
+        <li style="--i:1">
+          <a href="https://www.facebook.com/tariqul.islam.422531/" target="_blank" rel="noopener noreferrer" class="lk fb">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.671 15.469L17.203 12h-3.328V9.75c0-.949.465-1.875 1.956-1.875h1.513V4.922s-1.374-.234-2.686-.234c-2.741 0-4.533 1.66-4.533 4.668V12H7.078v3.469h3.047v8.385a12.09 12.09 0 003.75 0v-8.385z"/></svg></span>
+            <span class="lk-text"><b>Facebook</b><small>facebook.com/tariqul.islam.422531</small></span>
+          </a>
+        </li>
+        <li style="--i:2">
+          <a href="https://wa.me/8801755489719" target="_blank" rel="noopener noreferrer" class="lk wa">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 4.6a7.3 7.3 0 0 0-6.3 11l-1 3.8 3.9-1A7.3 7.3 0 1 0 12 4.6z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path fill="#fff" d="M9.4 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.1.3 0 .4.3.6.8 1.2 1.3 1.6.5.4 1 .7 1.6.9.2.1.3 0 .4-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.1-.6 1.4-.5.4-1.2.6-1.9.4a8 8 0 0 1-3-1.6 9 9 0 0 1-2.2-2.8c-.4-.8-.5-1.6-.1-2.4z"/></svg></span>
+            <span class="lk-text"><b>WhatsApp</b><small>wa.me/8801755489719</small></span>
+          </a>
+        </li>
+        <li style="--i:3">
+          <a href="https://github.com/tariqulislam4015" target="_blank" rel="noopener noreferrer" class="lk gh">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#181717" transform="translate(3.6 3.6) scale(.7)" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></span>
+            <span class="lk-text"><b>GitHub</b><small>github.com/tariqulislam4015</small></span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- ========== TICKER ========== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <!-- ========== LABS ========== -->
+  <section class="section" id="labs">
+    <div class="section-head reveal">
+      <h2>🔬 গণিত কোথায় লুকিয়ে আছে?</h2>
+      <p>যেকোনো কার্ডে ক্লিক করুন — খুলে যাবে একটি জীবন্ত ল্যাব। স্লাইডার নাড়ান, ক্লিক করুন, আঁকুন, আর ধাপে ধাপে বুঝুন।</p>
+    </div>
+    <div class="filters reveal" id="filters" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ========== HOW ========== -->
+  <section class="section" id="how">
+    <div class="section-head reveal">
+      <h2>🧭 প্রতিটি ল্যাবে কীভাবে শিখবেন</h2>
+      <p>প্রতিটি বিষয় ছোট ছোট অংশে ভাঙা — যেন যে কেউ, যেকোনো ক্লাস থেকে বুঝতে পারে।</p>
+    </div>
+    <div class="how-grid">
+      <div class="how reveal"><span>👀</span><h3>১. দেখুন</h3><p>রঙিন অ্যানিমেশনে আগে ঘটনাটা চোখে দেখুন — সূত্র পরে।</p></div>
+      <div class="how reveal"><span>🎛️</span><h3>২. নাড়াচাড়া করুন</h3><p>স্লাইডার বদলান, ক্যানভাসে ক্লিক বা আঁকুন — ফলাফল সাথে সাথে বদলাবে।</p></div>
+      <div class="how reveal"><span>🪜</span><h3>৩. ধাপে ধাপে বুঝুন</h3><p>“পরের ধাপ” চাপুন — প্রতিটি ধাপ ছবিটাকেও বদলে দেখাবে।</p></div>
+      <div class="how reveal"><span>🌍</span><h3>৪. বাস্তবে মিলিয়ে নিন</h3><p>এই গণিত কোন মেশিন, অ্যাপ বা ব্যাংকে কাজ করছে — তা জানুন।</p></div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="" width="36" height="36" />
+      <div><strong>MathVerse · গণিতবিশ্ব</strong><small>গণিতের আসল মজা — চোখে দেখে, হাতে চালিয়ে।</small></div>
+    </div>
+    <div class="foot-social">
+      <a data-k="yt" href="https://www.youtube.com/@tis.academy24" target="_blank" rel="noopener noreferrer" aria-label="YouTube"></a>
+      <a data-k="fb" href="https://www.facebook.com/tariqul.islam.422531/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"></a>
+      <a data-k="wa" href="https://wa.me/8801755489719" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+      <a data-k="gh" href="https://github.com/tariqulislam4015" target="_blank" rel="noopener noreferrer" aria-label="GitHub"></a>
+    </div>
+    <p class="copy">© <span id="year">2026</span> · পরিকল্পনা ও নির্মাণ: <b>তারিকুল ইসলাম (সুমন)</b>, MSc Mathematics · TIS Academy</p>
+  </footer>
+
+  <!-- ========== LAB MODAL ========== -->
+  <div class="lab" id="lab" role="dialog" aria-modal="true" aria-labelledby="labTitle" hidden>
+    <div class="lab-inner">
+      <div class="lab-head">
+        <span class="lab-icon" id="labIcon"></span>
+        <div class="lab-titles">
+          <span class="chip" id="labCat"></span>
+          <h2 id="labTitle"></h2>
+          <p id="labTag"></p>
+        </div>
+        <div class="lab-nav">
+          <button class="icon-btn" id="labPrevMod" title="আগের ল্যাব">‹</button>
+          <button class="icon-btn" id="labNextMod" title="পরের ল্যাব">›</button>
+          <button class="icon-btn close" id="labClose" title="বন্ধ করুন (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="lab-stage">
+          <div class="canvas-wrap"><canvas id="labCanvas"></canvas><span class="hint" id="labHint"></span></div>
+          <div class="lab-info" id="labInfo"></div>
+          <div class="controls" id="labControls"></div>
+        </div>
+        <div class="lab-side">
+          <div class="panel steps">
+            <div class="panel-h"><span>🪜 ধাপে ধাপে</span><span class="dots" id="stepDots"></span></div>
+            <h3 id="stepTitle"></h3>
+            <p id="stepText"></p>
+            <div class="step-btns">
+              <button class="btn btn-ghost sm" id="stepPrev">← আগের</button>
+              <button class="btn btn-glow sm" id="stepNext">পরের ধাপ →</button>
+            </div>
+          </div>
+          <div class="panel"><div class="panel-h"><span>🧮 মূল সূত্র</span></div><div class="formula" id="labFormula"></div></div>
+          <div class="panel"><div class="panel-h"><span>🌍 বাস্তবে কোথায় ব্যবহার হয়</span></div><div class="uses" id="labUses"></div></div>
+          <div class="panel fact"><div class="panel-h"><span>🤯 মজার তথ্য</span></div><p id="labFact"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/modules.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
