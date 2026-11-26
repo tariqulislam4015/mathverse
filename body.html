@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>দেহবিশ্ব · BodyVerse — মানবদেহের অদৃশ্য বিস্ময় চোখে দেখুন</title>
+  <meta name="description" content="হৃৎপিণ্ড, ফুসফুস, রক্তকণিকা, শক্তি তৈরি, ত্বক-চুলের বৃদ্ধি, X-ray, CT, MRI, আল্ট্রাসাউন্ড — মানবদেহের অদৃশ্য কাজগুলো রঙিন ইন্টারঅ্যাক্টিভ অ্যানিমেশনে। তৈরি করেছেন তারিকুল ইসলাম (সুমন)।" />
+  <meta name="theme-color" content="#0b0614" />
+  <meta property="og:title" content="দেহবিশ্ব · BodyVerse" />
+  <meta property="og:description" content="আপনার দেহ — চলমান এক মহাবিস্ময়। দেখুন, ভাবুন, শুকরিয়া করুন।" />
+  <link rel="icon" href="assets/body-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="theme-body">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="দেহবিশ্ব হোম">
+      <img src="assets/body-logo.svg" alt="" class="brand-logo still" width="44" height="44" />
+      <span class="brand-text">
+        <strong>Body<span>Verse</span></strong>
+        <small>দেহবিশ্ব</small>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#labs">ল্যাবসমূহ</a>
+      <a href="#thanks">শুকরিয়া</a>
+      <a href="#creator">নির্মাতা</a>
+      <a href="index.html" class="nav-body">📐 গণিতবিশ্ব</a>
+    </nav>
+    <a class="btn btn-glow nav-cta" href="#labs">শুরু করুন 🫀</a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-left reveal">
+      <span class="pill">🩺 MathVerse-এর নতুন অংশ · মানবদেহের অদৃশ্য জগৎ</span>
+      <h1>
+        আপনার দেহ —<br />
+        <span class="grad-text">চলমান এক মহাবিস্ময়</span>
+      </h1>
+      <p class="lead">
+        এই মুহূর্তে আপনার ভেতরে হৃৎপিণ্ড পাম্প করছে, কোটি কোষ শক্তি বানাচ্ছে, নতুন রক্তকণিকা জন্মাচ্ছে, চুল একটু একটু বাড়ছে —
+        অথচ কিছুই চোখে দেখা যায় না। এখানে সেই <b>অদৃশ্য কাজগুলো রঙিন অ্যানিমেশনে</b> ধাপে ধাপে দেখুন,
+        জানুন কোন অঙ্গের <b>ইনপুট কী, আউটপুট কী</b>, আর ভাবুন — <b>শুকরিয়া করুন</b>।
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-glow" href="#labs">ল্যাব ঘুরে দেখুন →</a>
+        <a class="btn btn-ghost" href="#/heart">🫀 হৃৎপিণ্ড দিয়ে শুরু</a>
+        <a class="btn btn-ghost" href="#/ct">🌀 CT স্ক্যানের গণিত</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="14">০</b><span>ইন্টারঅ্যাক্টিভ ল্যাব</span></div>
+        <div><b data-count="4">০</b><span>ক্ষেত্র</span></div>
+        <div><b data-count="4">০</b><span>মেডিকেল স্ক্যানের ভেতরের গণিত</span></div>
+      </div>
+      <div class="fact-box ayah-box" id="factBox">
+        <span class="fact-label">📖 ভাবনার জন্য</span>
+        <p id="factText"></p>
+      </div>
+    </div>
+
+    <aside class="counter-card reveal" id="thanks" aria-label="লাইভ শুকরিয়া কাউন্টার">
+      <h2>🤲 এই পেজ খোলার পর থেকে<br /><span class="grad-text">আপনার দেহে যা ঘটেছে</span></h2>
+      <div class="timer">⏱ <b id="cTime">০</b> সেকেন্ড</div>
+      <ul class="counters">
+        <li><span class="ci">❤️</span><span class="cl">হৃৎস্পন্দন</span><b id="cHeart">০</b></li>
+        <li><span class="ci">🫁</span><span class="cl">শ্বাস-প্রশ্বাস</span><b id="cBreath">০</b></li>
+        <li><span class="ci">🩸</span><span class="cl">নতুন লোহিত কণিকা</span><b id="cRbc">০</b></li>
+        <li><span class="ci">🫘</span><span class="cl">কিডনি ছেঁকেছে (মিলি)</span><b id="cKid">০</b></li>
+        <li><span class="ci">💇</span><span class="cl">প্রতিটি চুল বেড়েছে (ন্যানোমিটার)</span><b id="cHair">০</b></li>
+        <li><span class="ci">🫀</span><span class="cl">রক্ত পাম্প (লিটার)</span><b id="cBlood">০</b></li>
+      </ul>
+      <p class="c-note">এর একটির জন্যও আপনাকে কিছু ভাবতে বা করতে হয়নি। <b>আলহামদুলিল্লাহ।</b><br /><small>(গড় প্রাপ্তবয়স্কের বিশ্রামকালীন আনুমানিক হিসাব)</small></p>
+    </aside>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <section class="section" id="labs">
+    <div class="section-head reveal">
+      <h2>🔬 দেহের ভেতরে এক ঝলক</h2>
+      <p>যেকোনো কার্ডে ক্লিক করুন — খুলবে জীবন্ত ল্যাব। প্রতিটিতে আছে ধাপে ধাপে ব্যাখ্যা, ইনপুট-আউটপুট, মূল প্রক্রিয়া আর ভাবনার খোরাক।</p>
+    </div>
+    <div class="filters reveal" id="filters" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section creator-sec" id="creator">
+    <div class="section-head reveal"><h2>👨‍🏫 নির্মাতা</h2></div>
+    <aside class="profile reveal" aria-label="নির্মাতার পরিচয়">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar-orbit" aria-hidden="true">
+          <span>π</span><span>∑</span><span>∞</span><span>∫</span>
+        </div>
+        <img src="assets/profile.jpg" alt="তারিকুল ইসলাম (সুমন)" class="avatar" width="320" height="320" />
+      </div>
+      <h2 class="p-name">তারিকুল ইসলাম (সুমন)</h2>
+      <div class="p-degree"><span class="line"></span><span>MSc Mathematics</span><span class="line"></span></div>
+      <ul class="p-links">
+        <li style="--i:0">
+          <a href="https://www.youtube.com/@tis.academy24" target="_blank" rel="noopener noreferrer" class="lk yt">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.2 3.6z"/></svg></span>
+            <span class="lk-text"><b>TIS Academy</b><small>youtube.com/@tis.academy24</small></span>
+          </a>
+        </li>
+        <li style="--i:1">
+          <a href="https://www.facebook.com/tariqul.islam.422531/" target="_blank" rel="noopener noreferrer" class="lk fb">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.671 15.469L17.203 12h-3.328V9.75c0-.949.465-1.875 1.956-1.875h1.513V4.922s-1.374-.234-2.686-.234c-2.741 0-4.533 1.66-4.533 4.668V12H7.078v3.469h3.047v8.385a12.09 12.09 0 003.75 0v-8.385z"/></svg></span>
+            <span class="lk-text"><b>Facebook</b><small>facebook.com/tariqul.islam.422531</small></span>
+          </a>
+        </li>
+        <li style="--i:2">
+          <a href="https://wa.me/8801755489719" target="_blank" rel="noopener noreferrer" class="lk wa">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 4.6a7.3 7.3 0 0 0-6.3 11l-1 3.8 3.9-1A7.3 7.3 0 1 0 12 4.6z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path fill="#fff" d="M9.4 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.1.3 0 .4.3.6.8 1.2 1.3 1.6.5.4 1 .7 1.6.9.2.1.3 0 .4-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.1-.6 1.4-.5.4-1.2.6-1.9.4a8 8 0 0 1-3-1.6 9 9 0 0 1-2.2-2.8c-.4-.8-.5-1.6-.1-2.4z"/></svg></span>
+            <span class="lk-text"><b>WhatsApp</b><small>wa.me/8801755489719</small></span>
+          </a>
+        </li>
+        <li style="--i:3">
+          <a href="https://github.com/tariqulislam4015" target="_blank" rel="noopener noreferrer" class="lk gh">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#181717" transform="translate(3.6 3.6) scale(.7)" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></span>
+            <span class="lk-text"><b>GitHub</b><small>github.com/tariqulislam4015</small></span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </section>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <img src="assets/body-logo.svg" alt="" width="36" height="36" />
+      <div><strong>দেহবিশ্ব · BodyVerse</strong><small>MathVerse পরিবারের অংশ — <a href="index.html">📐 গণিতবিশ্বে যান</a></small></div>
+    </div>
+    <div class="foot-social">
+      <a data-k="yt" href="https://www.youtube.com/@tis.academy24" target="_blank" rel="noopener noreferrer" aria-label="YouTube"></a>
+      <a data-k="fb" href="https://www.facebook.com/tariqul.islam.422531/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"></a>
+      <a data-k="wa" href="https://wa.me/8801755489719" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+      <a data-k="gh" href="https://github.com/tariqulislam4015" target="_blank" rel="noopener noreferrer" aria-label="GitHub"></a>
+    </div>
+    <p class="disclaimer">⚕️ এখানকার অ্যানিমেশনগুলো শিক্ষার উদ্দেশ্যে সরলীকৃত; সংখ্যাগুলো গড়/আনুমানিক। এটি চিকিৎসা পরামর্শ নয় — স্বাস্থ্য সমস্যায় অবশ্যই চিকিৎসকের পরামর্শ নিন।</p>
+    <p class="copy">© <span id="year">2026</span> · পরিকল্পনা ও নির্মাণ: <b>তারিকুল ইসলাম (সুমন)</b>, MSc Mathematics · TIS Academy</p>
+  </footer>
+
+  <!-- ========== LAB MODAL ========== -->
+  <div class="lab" id="lab" role="dialog" aria-modal="true" aria-labelledby="labTitle" hidden>
+    <div class="lab-inner">
+      <div class="lab-head">
+        <span class="lab-icon" id="labIcon"></span>
+        <div class="lab-titles">
+          <span class="chip" id="labCat"></span>
+          <h2 id="labTitle"></h2>
+          <p id="labTag"></p>
+        </div>
+        <div class="lab-nav">
+          <button class="icon-btn" id="labPrevMod" title="আগের ল্যাব">‹</button>
+          <button class="icon-btn" id="labNextMod" title="পরের ল্যাব">›</button>
+          <button class="icon-btn close" id="labClose" title="বন্ধ করুন (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="lab-stage">
+          <div class="canvas-wrap"><canvas id="labCanvas"></canvas><span class="hint" id="labHint"></span></div>
+          <div class="lab-info" id="labInfo"></div>
+          <div class="controls" id="labControls"></div>
+        </div>
+        <div class="lab-side">
+          <div class="panel steps">
+            <div class="panel-h"><span>🪜 ধাপে ধাপে</span><span class="dots" id="stepDots"></span></div>
+            <h3 id="stepTitle"></h3>
+            <p id="stepText"></p>
+            <div class="step-btns">
+              <button class="btn btn-ghost sm" id="stepPrev">← আগের</button>
+              <button class="btn btn-glow sm" id="stepNext">পরের ধাপ →</button>
+            </div>
+          </div>
+          <div class="panel"><div class="panel-h"><span id="labFormulaH">🧮 মূল সূত্র</span></div><div class="formula" id="labFormula"></div></div>
+          <div class="panel"><div class="panel-h"><span id="labUsesH">🌍 বাস্তবে কোথায় ব্যবহার হয়</span></div><div class="uses" id="labUses"></div></div>
+          <div class="panel fact"><div class="panel-h"><span id="labFactH">🤯 মজার তথ্য</span></div><p id="labFact"></p></div>
+          <div class="panel reflect" id="labReflectPanel" hidden><div class="panel-h"><span id="labReflectH">🤲 ভাবুন</span></div><p id="labReflect"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/body-modules.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* live gratitude counters (average resting adult) */
+    (function () {
+      var t0 = performance.now(), bnum = function (n, d) { return window.MV.fmt(n, d || 0); };
+      var R = { heart: 72 / 60, breath: 15 / 60, rbc: 2e6, kid: 125 / 60, hair: 0.35e6 / 86400, blood: 5 / 60 };
+      function tick() {
+        var s = (performance.now() - t0) / 1000;
+        document.getElementById('cTime').textContent = bnum(s);
+        document.getElementById('cHeart').textContent = bnum(Math.floor(s * R.heart));
+        document.getElementById('cBreath').textContent = bnum(Math.floor(s * R.breath));
+        document.getElementById('cRbc').textContent = bnum(s * R.rbc);
+        document.getElementById('cKid').textContent = bnum(s * R.kid, 1);
+        document.getElementById('cHair').textContent = bnum(s * R.hair, 1);
+        document.getElementById('cBlood').textContent = bnum(s * R.blood, 2);
+      }
+      tick(); setInterval(tick, 250);
+    })();
+  </script>
+</body>
+</html>

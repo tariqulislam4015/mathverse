@@ -29,6 +29,7 @@
     </a>
     <nav class="nav-links">
       <a href="#labs">ল্যাবসমূহ</a>
+      <a href="body.html" class="nav-body">🫀 দেহবিশ্ব</a>
       <a href="#how">কীভাবে শিখবেন</a>
       <a href="#creator">নির্মাতা</a>
     </nav>
@@ -51,6 +52,7 @@
       <div class="hero-actions">
         <a class="btn btn-glow" href="#labs">ল্যাব ঘুরে দেখুন →</a>
         <a class="btn btn-ghost" href="#/fourier">🌀 ফুরিয়ার ম্যাজিক দেখুন</a>
+        <a class="btn btn-ghost" href="body.html">🫀 দেহবিশ্ব: মানবদেহের বিস্ময়</a>
       </div>
       <div class="stats">
         <div><b data-count="15">০</b><span>ইন্টারঅ্যাক্টিভ ল্যাব</span></div>
@@ -118,6 +120,19 @@
     <div class="grid" id="grid"></div>
   </section>
 
+  <!-- ========== BODYVERSE PROMO ========== -->
+  <section class="section">
+    <a class="promo reveal" href="body.html">
+      <img src="assets/body-logo.svg" alt="" width="96" height="96" />
+      <div>
+        <span class="pill">🆕 নতুন অংশ</span>
+        <h2>🫀 দেহবিশ্ব — মানবদেহের অদৃশ্য বিস্ময়</h2>
+        <p>হৃৎপিণ্ড, ফুসফুস, রক্তকণিকা, শক্তি তৈরি, ত্বক-চুলের বৃদ্ধি, আর X-ray · CT · MRI · আল্ট্রাসাউন্ডের ভেতরের গণিত — ১৪টি জীবন্ত ল্যাবে।</p>
+      </div>
+      <span class="promo-go">দেখুন →</span>
+    </a>
+  </section>
+
   <!-- ========== HOW ========== -->
   <section class="section" id="how">
     <div class="section-head reveal">
@@ -179,14 +194,16 @@
               <button class="btn btn-glow sm" id="stepNext">পরের ধাপ →</button>
             </div>
           </div>
-          <div class="panel"><div class="panel-h"><span>🧮 মূল সূত্র</span></div><div class="formula" id="labFormula"></div></div>
-          <div class="panel"><div class="panel-h"><span>🌍 বাস্তবে কোথায় ব্যবহার হয়</span></div><div class="uses" id="labUses"></div></div>
-          <div class="panel fact"><div class="panel-h"><span>🤯 মজার তথ্য</span></div><p id="labFact"></p></div>
+          <div class="panel"><div class="panel-h"><span id="labFormulaH">🧮 মূল সূত্র</span></div><div class="formula" id="labFormula"></div></div>
+          <div class="panel"><div class="panel-h"><span id="labUsesH">🌍 বাস্তবে কোথায় ব্যবহার হয়</span></div><div class="uses" id="labUses"></div></div>
+          <div class="panel fact"><div class="panel-h"><span id="labFactH">🤯 মজার তথ্য</span></div><p id="labFact"></p></div>
+          <div class="panel reflect" id="labReflectPanel" hidden><div class="panel-h"><span id="labReflectH">🤲 ভাবুন</span></div><p id="labReflect"></p></div>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="js/core.js"></script>
   <script src="js/modules.js"></script>
   <script src="js/app.js"></script>
 </body>

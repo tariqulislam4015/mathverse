@@ -4,6 +4,8 @@
 'use strict';
 (() => {
   const { MODULES, CATS, bn } = window.MV;
+  const LABELS = Object.assign({ formula: '🧮 মূল সূত্র', uses: '🌍 বাস্তবে কোথায় ব্যবহার হয়', fact: '🤯 মজার তথ্য', reflect: '🤲 ভাবুন' }, window.MV.LABELS || {});
+  const BASE_TITLE = document.title;
   const $ = (s, r = document) => r.querySelector(s);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
@@ -11,7 +13,7 @@
   /* ---------------- background: floating math symbols ---------------- */
   (function background() {
     const cv = $('#bgCanvas'), ctx = cv.getContext('2d');
-    const SYM = ['π', '∑', '∞', '∫', '√', 'θ', 'e', 'i', '∂', 'Δ', 'λ', 'φ', 'α', '÷', '×', '≈', 'sin', 'cos', 'x²', 'f(x)'];
+    const SYM = window.MV.BG || ['π', '∑', '∞', '∫', '√', 'θ', 'e', 'i', '∂', 'Δ', 'λ', 'φ', 'α', '÷', '×', '≈', 'sin', 'cos', 'x²', 'f(x)'];
     const COLORS = ['#8b5cf6', '#ec4899', '#22d3ee', '#fbbf24', '#a3e635'];
     let W, H, parts = [];
     const resize = () => {
@@ -44,7 +46,7 @@
     const step = () => { v = Math.min(target, v + Math.ceil(target / 40)); el.textContent = bn(v); if (v < target) setTimeout(step, 35); };
     setTimeout(step, 500);
   });
-  const FACTS = [
+  const FACTS = window.MV.FACTS || [
     'আপনার মোবাইলে প্রতিটি ছবি তোলার সময় একটি “ডিসক্রিট কোসাইন ট্রান্সফর্ম” ছবিকে তরঙ্গে ভেঙে ছোট করে — এটা ফুরিয়ারের আপন ভাই!',
     'অনলাইন ব্যাংকিংয়ের নিরাপত্তা দাঁড়িয়ে আছে একটি সহজ সত্যের ওপর: দুটো বড় মৌলিক সংখ্যা গুণ করা সহজ, কিন্তু গুণফল ভেঙে তাদের খুঁজে বের করা প্রায় অসম্ভব।',
     'GPS ঠিকমতো কাজ করে কারণ ইঞ্জিনিয়াররা আইনস্টাইনের আপেক্ষিকতা তত্ত্ব দিয়ে স্যাটেলাইটের ঘড়ি সংশোধন করেন।',
@@ -55,13 +57,14 @@
     'QR কোডের একটা অংশ ছিঁড়ে গেলেও পড়া যায় — কারণ এতে “রিড-সলোমন” নামের বহুপদী রাশির গণিত দিয়ে ভুল সংশোধনের তথ্য রাখা থাকে।'
   ];
   let fi = 0; const factEl = $('#factText');
-  const showFact = () => { factEl.style.opacity = 0; setTimeout(() => { factEl.textContent = FACTS[fi++ % FACTS.length]; factEl.style.opacity = 1; }, 350); };
-  showFact(); setInterval(showFact, 7000);
+  const showFact = () => { factEl.style.opacity = 0; setTimeout(() => { factEl.innerHTML = FACTS[fi++ % FACTS.length]; factEl.style.opacity = 1; }, 350); };
+  if (factEl) { showFact(); setInterval(showFact, window.MV.FACT_MS || 7000); }
   const TICK = [['sin x', 'শব্দ ও আলোর তরঙ্গ'], ['eˣ', 'ব্যাংকের চক্রবৃদ্ধি সুদ'], ['p × q', 'অনলাইন ব্যাংকিংয়ের তালা'], ['[a b; c d]', 'ভিডিও গেম গ্রাফিক্স'], ['∂L/∂w', 'AI ও মেশিন লার্নিং'], ['d = c·t', 'GPS ও Google Maps'], ['φ = 1.618', 'সূর্যমুখী ও স্থাপত্য'], ['Σ Wᵢ/n', 'অপারেটিং সিস্টেম'], ['½gt²', 'ক্রিকেট বল ও রকেট'], ['2π√(L/g)', 'দোলক ঘড়ি'], ['P(A)', 'আবহাওয়া ও বীমা'], ['G = (V, E)', 'ফেসবুক ফ্রেন্ড সাজেশন']];
-  const tickHTML = TICK.map(([f, t]) => `<span><b>${f}</b>→ ${t}</span>`).join('');
-  $('#ticker').innerHTML = tickHTML + tickHTML;
+  const TICKS = window.MV.TICK || TICK;
+  const tickHTML = TICKS.map(([f, t]) => `<span><b>${f}</b>→ ${t}</span>`).join('');
+  if ($('#ticker')) $('#ticker').innerHTML = tickHTML + tickHTML;
   document.querySelectorAll('.foot-social a').forEach((a) => { const ico = $(`.lk.${a.dataset.k} .ico svg`); if (ico) a.appendChild(ico.cloneNode(true)); });
-  $('#year').textContent = bn(new Date().getFullYear());
+  if ($('#year')) $('#year').textContent = bn(new Date().getFullYear());
 
   /* ---------------- reveal on scroll ---------------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
@@ -178,9 +181,11 @@
     const cat = CATS[m.cat];
     lab.style.setProperty('--c1', cat.c1); lab.style.setProperty('--c2', cat.c2);
     $('#labIcon').textContent = m.icon; $('#labCat').textContent = cat.name; $('#labTitle').textContent = m.title; $('#labTag').textContent = m.tagline;
-    $('#labFormula').innerHTML = m.formula; $('#labFact').textContent = m.fact; $('#labHint').textContent = m.hint || '';
+    $('#labFormula').innerHTML = m.formula; $('#labFact').innerHTML = m.fact;
+    $('#labFormulaH').textContent = LABELS.formula; $('#labUsesH').textContent = LABELS.uses; $('#labFactH').textContent = LABELS.fact; $('#labReflectH').textContent = LABELS.reflect;
+    $('#labReflectPanel').hidden = !m.reflect; $('#labReflect').innerHTML = m.reflect || ''; $('#labHint').textContent = m.hint || '';
     $('#labUses').innerHTML = m.uses.map((u, i) => `<span style="--i:${i}">${u[0]} ${u[1]}</span>`).join('');
-    document.title = `${m.title} · MathVerse`;
+    document.title = `${m.title} · ${window.MV.BRAND || 'MathVerse'}`;
     lab.hidden = false; document.body.classList.add('lab-open');
     buildControls(); renderStep(true); syncControls();
     $('.lab-side').scrollTop = 0; $('.lab-body').scrollTop = 0;
@@ -190,7 +195,7 @@
   function closeLab(fromHash) {
     if (!cur) { lab.hidden = true; return; }
     cur.stop?.(S); cur = null; S = null; cancelAnimationFrame(raf);
-    lab.hidden = true; document.body.classList.remove('lab-open'); document.title = 'MathVerse · গণিতবিশ্ব — গণিত কোথায়, কীভাবে কাজ করে দেখুন';
+    lab.hidden = true; document.body.classList.remove('lab-open'); document.title = BASE_TITLE;
     if (!fromHash && location.hash.startsWith('#/')) history.pushState('', document.title, location.pathname + location.search + '#labs');
   }
   function loop(now) {
